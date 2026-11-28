@@ -1,32 +1,99 @@
-# React + TypeScript + Vite
+# FitVal Web
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Aplicación React para la gestión de planes y clases del gimnasio FitVal.
+Construida con React 19, TypeScript, Redux Toolkit (RTK Query), React Router y Vite.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Arrancar el proyecto
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+En **dos terminales**:
+
+```bash
+# Terminal 1 — API simulada (json-server)
+npm run api
+
+# Terminal 2 — web de desarrollo
+npm run dev
+```
+
+Abre `http://localhost:5173`.
+
+---
+
+## Usuarios de prueba (con json-server)
+
+| Correo | Contraseña | Rol |
+|---|---|---|
+| `staff@fitval.es` | `staff1234` | staff |
+| `lucia@gym.com` | `lucia1234` | member |
+
+---
+
+## Páginas
+
+### Planes (`/`)
+Los 4 planes del gimnasio ordenados de precio menor a mayor.
+
+![Planes](docs/01_planes.png)
+
+### Horario de clases (`/classes`)
+Listado de clases con buscador. El filtro se guarda en la URL (`?activity=yoga`).
+
+![Clases](docs/02_clases.png)
+
+### Horario filtrado
+Búsqueda por actividad en tiempo real con caché de RTK Query.
+
+![Clases filtradas](docs/03_clases_filtro.png)
+
+### Detalle de una clase (`/classes/:id`)
+Información completa de una clase. Plazas en naranja si quedan 3 o menos.
+
+![Detalle](docs/04_detalle.png)
+
+### Iniciar sesión (`/login`)
+
+![Login](docs/05_login.png)
+
+### Crear cuenta (`/register`)
+Validación con Zod antes de llamar a la API.
+
+![Registro](docs/06_registro.png)
+
+### Panel del personal (`/staff`) — solo staff
+Tabla de clases con borrado y formulario de creación.
+
+![Panel](docs/07_panel.png)
+
+---
+
+## Scripts
+
+| Comando | Descripción |
+|---|---|
+| `npm run dev` | Arranca la web en modo desarrollo |
+| `npm run api` | Arranca json-server en el puerto 3001 |
+| `npm run build` | Compila para producción |
+| `npm run lint` | Revisa el código con oxlint |
+| `npx vitest run` | Pasa los tests una vez |
+
+---
+
+## Estructura del proyecto
+
+```
+src/
+  app/           # Store, RTK Query, router, tipos, utilidades
+  components/    # Componentes compartidos (Layout, Loading…)
+  features/      # Funcionalidades por dominio
+    plans/       # Página de planes
+    classes/     # Horario, detalle, SpotsBadge
+    auth/        # Login, registro, sesión en Redux
+    staff/       # Panel del personal
+  test/          # Configuración de Vitest
+```
