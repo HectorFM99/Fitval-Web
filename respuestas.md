@@ -16,3 +16,7 @@ Como el texto se guarda en la URL (`?activity=yoga`) y no en un `useState`, al r
 **¿Cuántas peticiones salen la segunda vez? ¿Por qué?**
 La primera vez que se escribe "spin" letra a letra salen varias peticiones (una por cada combinación de texto: "s", "sp", "spi", "spin"). La segunda vez que se repite exactamente "spin", RTK Query no vuelve a pedir esos mismos datos a la API porque ya los tiene guardados en caché (misma clave de consulta) y los sirve directamente desde ahí, sin generar petición de red.
 
+## Pregunta 5
+**¿Sigues dentro después de recargar? ¿Qué hay guardado en `localStorage`? ¿Por qué ese token no le serviría a una API de verdad?**
+Sí, se sigue dentro: el `store` lee el token de `localStorage` en su `preloadedState`, así que al recargar la sesión se recupera. En `localStorage` solo hay una clave `token` con el valor `token-fake-2`; ni el correo ni el rol se guardan, porque se piden a la API con `getMe`. Ese token no le serviría a una API de verdad porque no está firmado: es un texto inventado por el propio navegador que cualquiera puede escribir a mano (cambiando el `2` por un `1` se haría pasar por el staff). Una API real usa un JWT firmado con un secreto que solo conoce el servidor, de modo que puede comprobar que el token lo emitió él y que nadie lo ha manipulado.
+
