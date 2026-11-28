@@ -1,22 +1,20 @@
-import type { User } from "../../app/types";
-
-type StoredUser = User & { password: string }; // como está en db.json
-
-// Login FALSO: json-server no sabe hacer login.
-// En la Parte 5 lo cambiarás por el de tu API (POST /auth/login).
-// Solo devuelve el token: el usuario se pide después a "/me"
+// Login real contra la API de NestJS (POST /auth/login)
+// Devuelve el token JWT (accessToken): el usuario se pide después con GET /auth/me
 export async function login(email: string, password: string): Promise<string> {
-  const response = await fetch(
-    `${import.meta.env.VITE_API_URL}/users?email=${encodeURIComponent(email)}`,
-  );
-  if (!response.ok) {
-    throw new Error(`Error ${response.status}`);
-  }
-  const users: StoredUser[] = await response.json();
+  const response = await fetch(`${import.meta.env.VITE_API_URL}/auth/login`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email, password }),
+  });
 
-  const found = users.find((u) => u.password === password);
-  if (!found) {
-    throw new Error("Correo o contraseña incorrectos.");
+  if (!response.ok) {
+    if (response.status === 401) {
+      throw new Error("Correo o contraseña incorrectos.");
+    }
+    const data = await response.json().catch(() => null);
+    throw new Error(data?.message ?? `Error ${response.status}`);
   }
-  return `token-fake-${found.id}`;
+
+  const { accessToken }: { accessToken: string } = await response.json();
+  return accessToken;
 }
